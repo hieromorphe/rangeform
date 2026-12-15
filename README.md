@@ -1,8 +1,8 @@
 # Rangeform
 
-On-device 3D scanner for the Galaxy S23 Ultra. It uses ARCore raw depth, fuses samples while you move, then seals a surface without allocating a dense reconstruction volume.
+On-device 3D scanner for the Galaxy S23 Ultra. The scan types, resolutions, and settings follow [3D Live Scanner 2021-Q4-04](https://github.com/lvonasek/3DLiveScanner). Hole filling stays bounded so finishing a scan does not allocate the Poisson volume that used to crash.
 
-**Install:** [Rangeform 2026.12.15 APK](https://github.com/hieromorphe/rangeform/releases/download/v2026.12.15/rangeform-2026.12.15-arm64.apk) (arm64, debug-signed sideload)
+**Install:** [Rangeform 2026.12.15.2 APK](https://github.com/hieromorphe/rangeform/releases/download/v2026.12.15.2/rangeform-2026.12.15.2-arm64.apk)
 
 [All releases](https://github.com/hieromorphe/rangeform/releases)
 
@@ -10,26 +10,25 @@ On-device 3D scanner for the Galaxy S23 Ultra. It uses ARCore raw depth, fuses s
 
 | | |
 |---|---|
-| Version | 2026.12.15 (`versionCode` 20261215) |
+| Version | 2026.12.15.2 |
 | Package | `com.rangeform.scan` |
-| ABI | arm64-v8a (S23 Ultra) |
-| Min / target SDK | 28 / 35 |
-| Signing | debug keystore, not a Play Store build |
-| SHA-256 | `e82ae0147272ba27b74424d0001fea8fc2ad9f18391e2e096f8ec3d82a6030cd` |
+| ABI | arm64-v8a |
+| Signing | debug keystore, sideload |
+| SHA-256 | `07635f30a7be27444f6554ec46b06770550856941111ff8fd402727b89618fc3` |
 
-## What it does
+## From the 2021-Q4-04 reference
 
-- Realtime, manual photo, object, and face scans
-- Resolution presets from 0.25 cm (big objects) through 8 cm (fast scan)
-- On-device depth fusion with a bounded surface seal, so finishing a scan does not blow up memory
-- Scan library on the phone
-- OBJ export
+- Indoor/outdoor, photo, face, and dataset capture
+- Resolutions from 0.25 cm (big objects) through 8 cm (fast scan)
+- Distance limit, noise filter, geometry offset, pose alignment, space clearing
+- Optional hole seal (the Poisson toggle) without a dense volume
+- Decimation: maximal detail, VR, or low polygon
+- Floor grid, anchors, camera preview toggle
+- Two-finger measure, rewind, OBJ and point-cloud export
 
-## Install on the S23 Ultra
+## Added on top
 
-1. Download the APK from the release above.
-2. Allow installs from your browser or file manager.
-3. Open the file and install. ARCore and the camera are required.
-4. A later Play build would need a different signature, so uninstall this one before replacing it with a store build.
-
-This repository is the release page. Source stays in the build workspace.
+- GLB export
+- Floor-plan PNG
+- Color editor (contrast, gamma, saturation, tone) and a normals view
+- ARCore 1.58 raw depth and scene semantics on the current Play Services models
